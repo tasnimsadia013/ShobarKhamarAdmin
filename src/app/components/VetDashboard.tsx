@@ -73,109 +73,19 @@ function SellerIcon({ color }: { color: string }) {
 
 interface VetDashboardProps {
   onHomeClick: () => void;
+  onVetApprovalClick: () => void;
 }
 
-export function VetDashboard({ onHomeClick }: VetDashboardProps) {
+export function VetDashboard({ onHomeClick, onVetApprovalClick }: VetDashboardProps) {
   const cards: DashboardCard[] = [
     {
-      title: "Marketplace Products",
-      subtitle: "Products",
-      icon: <ShoppingBag size={16} style={{ color: "#3b82f6" }} />,
-      accentColor: "#ef4444",
-      badges: [
-        { count: 3, label: "Pending", color: "yellow" },
-        { count: 58, label: "Approved", color: "green" },
-        { count: 0, label: "Rejected", color: "red" },
-      ],
-    },
-    {
-      title: "Marketplace Sellers",
-      subtitle: "Sellers",
-      icon: <Users size={16} style={{ color: "#3b82f6" }} />,
-      accentColor: "#3b82f6",
-      badges: [
-        { count: 12, label: "Pending", color: "yellow" },
-        { count: 44, label: "Approved", color: "green" },
-        { count: 2, label: "Rejected", color: "red" },
-      ],
-    },
-    {
-      title: "Marketplace Orders",
-      subtitle: "Orders",
-      icon: <Package size={16} style={{ color: "#3b82f6" }} />,
-      accentColor: "#3b82f6",
-      badges: [
-        { count: 0, label: "New", color: "blue" },
-        { count: 0, label: "Pending", color: "yellow" },
-        { count: 0, label: "Approved", color: "green" },
-        { count: 0, label: "Shipped", color: "lightblue" },
-        { count: 0, label: "Cancelled", color: "red" },
-        { count: 0, label: "Done", color: "green" },
-      ],
-    },
-    {
-      title: "Seller Payments",
-      subtitle: "Payments",
-      icon: <CreditCard size={16} style={{ color: "#8b5cf6" }} />,
-      accentColor: "#8b5cf6",
-      badges: [
-        { count: 0, label: "New Request", color: "blue" },
-        { count: 0, label: "In-Progress", color: "yellow" },
-        { count: 0, label: "Approved", color: "green" },
-        { count: 0, label: "Paid", color: "green" },
-        { count: 0, label: "Cancelled", color: "red" },
-      ],
-    },
-    {
-      title: "Marketplace Stock",
-      subtitle: "Marketplace Stock",
-      icon: <Package size={16} style={{ color: "#14b8a6" }} />,
-      accentColor: "#14b8a6",
-      badges: [
-        { count: 0, label: "Pending", color: "yellow" },
-        { count: 0, label: "Approved", color: "green" },
-        { count: 0, label: "Rejected", color: "red" },
-      ],
-    },
-    {
-      title: "Favourite Product",
-      subtitle: "Favourite Products",
-      icon: <Star size={16} style={{ color: "#ec4899" }} />,
-      accentColor: "#ec4899",
-      badges: [
-        { count: 0, label: "Pending", color: "yellow" },
-        { count: 0, label: "Approved", color: "green" },
-        { count: 0, label: "Rejected", color: "red" },
-      ],
-    },
-    {
-      title: "Vet Seller Approval",
-      subtitle: "Vet Seller Approval",
+      title: "Veterinary Approval",
+      subtitle: "Veterinary Approval",
       icon: <SellerIcon color="#14b8a6" />,
       accentColor: "#14b8a6",
       badges: [
         { count: 5, label: "Pending", color: "yellow" },
-        { count: 31, label: "Approved", color: "green" },
-        { count: 0, label: "Rejected", color: "red" },
       ],
-    },
-    {
-      title: "Medicine Seller Approval",
-      subtitle: "Medicine Seller Approval",
-      icon: <SellerIcon color="#06b6d4" />,
-      accentColor: "#06b6d4",
-      badges: [
-        { count: 8, label: "Pending", color: "yellow" },
-        { count: 0, label: "Approved", color: "green" },
-        { count: 0, label: "Rejected", color: "red" },
-      ],
-    },
-    {
-      title: "Total Buyers",
-      subtitle: "Total Buyers",
-      icon: <SellerIcon color="#14b8a6" />,
-      accentColor: "#14b8a6",
-      badges: [{ count: 37, label: "Buyer Count", color: "green" }],
     },
   ];
 
@@ -207,7 +117,34 @@ export function VetDashboard({ onHomeClick }: VetDashboardProps) {
       <div className="flex-1 overflow-auto p-4">
         <div className="grid grid-cols-3 gap-3">
           {cards.map((card, i) => (
-            <DashCard key={i} card={card} />
+            <div
+              key={i}
+              className={`bg-white rounded border border-gray-200 p-3 relative ${
+                card.title === "Vet Seller Approval" ? "cursor-pointer hover:shadow-md transition-shadow" : ""
+              }`}
+              style={{ borderLeft: `4px solid ${card.accentColor}`, boxShadow: "0 1px 3px rgba(0,0,0,0.08)" }}
+              onClick={() => {
+                if (card.title === "Veterinary Approval") {
+                  onVetApprovalClick();
+                }
+              }}
+            >
+              <div className="absolute top-2 right-2 cursor-pointer text-gray-400 hover:text-gray-600">
+                <MoreVertical size={14} />
+              </div>
+              <div className="flex items-center gap-2 mb-2">
+                <div className="text-gray-500">{card.icon}</div>
+                <div>
+                  <div className="font-semibold text-sm text-gray-800">{card.title}</div>
+                  <div className="text-xs text-gray-500">{card.subtitle}</div>
+                </div>
+              </div>
+              <div className="flex flex-wrap gap-2 mt-2">
+                {card.badges.map((badge, j) => (
+                  <StatusBadge key={j} badge={badge} />
+                ))}
+              </div>
+            </div>
           ))}
         </div>
       </div>
